@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediksi Harga Mobil Bekas</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+        <div class="container">
+        <h1>Cek Harga Mobil Bekas</h1>
+        
+        <form action="{{ url_for('predict')}}" method="post">
+            
+            <div class="row">
+                <div class="col-6">
+                    <h3>Tahun Beli Mobil</h3>
+                    <input type="number" name="Year" placeholder="Contoh: 2015" required="required" min="1990" max="2024">
+                </div>
+
+                <div class="col-6">
+                    <h3>Kilometer Tempuh</h3>
+                    <input type="number" name="Kms_Driven" placeholder="Contoh: 27000" required="required">
+                </div>
+
+                <div class="col-6">
+                    <h3>Jumlah Pemilik</h3>
+                    <select name="Owner" required="required">
+                        <option value="0">Tangan Pertama (0 Pemilik sebelumnya)</option>
+                        <option value="1">Tangan Kedua (1 Pemilik sebelumnya)</option>
+                        <option value="3">Tangan Ketiga / Lebih (3+)</option>
+                    </select>
+                </div>
+
+                <div class="col-6">
+                    <h3>Jenis Bahan Bakar</h3>
+                    <select name="Fuel_Type" required="required">
+                        <option value="Petrol">Bensin (Petrol)</option>
+                        <option value="Diesel">Solar (Diesel)</option>
+                        <option value="CNG">Gas (CNG)</option>
+                    </select>
+                </div>
+
+                <div class="col-6">
+                    <h3>Tipe Penjual</h3>
+                    <select name="Seller_Type" required="required">
+                        <option value="Dealer">Dealer</option>
+                        <option value="Individual">Perorangan</option>
+                    </select>
+                </div>
+
+                <div class="col-6">
+                    <h3>Transmisi</h3>
+                    <select name="Transmission" required="required">
+                        <option value="Manual">Manual</option>
+                        <option value="Automatic">Otomatis (Matic)</option>
+                    </select>
+                </div>
+            </div>    
+                
+
+            <div class="row">
+                <div class="col-12">
+                    <h3 style="margin-bottom: 0;">Harga Beli Baru  di Dealer - dalam Rupiah</h3>
+                    <small style="color: gray;">Masukkan harga penuh tanpa titik. Contoh: 300000000 untuk 300 Juta.</small><br>
+                    <small style="color: gray;">Note : Harga yang dimaksud adalah harga baru pada tahun 2018/2019 atau harga baru terakhir yang diketahui</small><br>
+                    <input type="number" name="Present_Price" placeholder="Contoh: 300000000" required="required">
+                        
+                </div>
+            </div>
+
+            <br>
+            
+            <button type="submit" class="btn">PREDIKSI HARGA</button>
+
+        </form>
+
+        <br>
+        <div class="result">
+            <h2>{{ prediction_text }}</h2>
+        </div>
+    </div>
+</body>
+</html>
